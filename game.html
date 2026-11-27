@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Pink Google Snake ♡</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffc2d9 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #6d3b4e;
+      user-select: none;
+    }
+
+    .game-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(214, 90, 136, 0.28);
+      border: 4px solid #ffffff;
+      background: #ff99c2;
+      position: relative;
+    }
+
+    .top-bar {
+      background: #ff85b3;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 230, 240, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .overlay h3 {
+      margin: 0 0 10px 0;
+      font-size: 26px;
+      color: #d65a88;
+    }
+
+    .overlay p {
+      margin: 0 0 20px 0;
+      font-size: 18px;
+      color: #6d3b4e;
+    }
+
+    .btns {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      padding: 11px 22px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff85b3 0%, #ff66a1 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 102, 161, 0.3);
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .exit {
+      background: #ffffff;
+      color: #d65a88;
+      border: 2px solid #ffc2d9;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrapper">
+    <div class="top-bar">
+      <div class="stats">
+        <span>🍎 <span id="score">0</span></span>
+        <span>🏆 <span id="best">0</span></span>
+      </div>
+      <div>♡ <span id="name"></span></div>
+    </div>
+
+    <canvas id="c" width="420" height="420"></canvas>
+
+    <div class="overlay" id="gameOver">
+      <h3>Игра окончена ♡</h3>
+      <p>Счёт: <b id="finalScore">0</b></p>
+      <button onclick="start()">Играть снова</button>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button onclick="start()">Заново</button>
+    <button class="exit" onclick="out()">Выйти</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
